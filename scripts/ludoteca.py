@@ -81,7 +81,7 @@ def _split_multi(value):
 def _http_get(url, timeout=60):
     headers = {
         "User-Agent": ("Mozilla/5.0 (compatible; PSPlusSync/1.0; "
-                       "+https://github.com/oXnMe/psplus-steam-overlay)"),
+                       "+https://github.com/oXnMe/steam-psplus-overlay)"),
         "Accept": "*/*",
     }
     req = urllib.request.Request(url, headers=headers, method="GET")
