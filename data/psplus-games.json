@@ -1,7 +1,69 @@
 {
-  "updatedAt": "2026-12-15T06:52:28Z",
-  "count": 1625,
+  "updatedAt": "2026-12-31T03:46:59Z",
+  "count": 1629,
   "games": [
+    {
+      "recordId": "reczz28rx2nDva0w",
+      "steamAppId": null,
+      "tier": 1,
+      "month": "2027年1月",
+      "monthSort": "2027-01",
+      "statusName": "即将会免",
+      "statusDisplay": "即将会免",
+      "statusDate": "2027年1月5日",
+      "versions": [
+        "PS5"
+      ],
+      "psstore": "",
+      "color": 2
+    },
+    {
+      "recordId": "reczz28rx2nDuVpE",
+      "steamAppId": "1954200",
+      "tier": 1,
+      "month": "2027年1月",
+      "monthSort": "2027-01",
+      "statusName": "即将会免",
+      "statusDisplay": "即将会免",
+      "statusDate": "2027年1月5日",
+      "versions": [
+        "PS4",
+        "PS5"
+      ],
+      "psstore": "https://store.playstation.com/zh-hans-hk/product/UP4364-PPSA01746_00-KENAAMST00000005",
+      "color": 2
+    },
+    {
+      "recordId": "reczz28rx2nDwgCi",
+      "steamAppId": "1260320",
+      "tier": 1,
+      "month": "2027年1月",
+      "monthSort": "2027-01",
+      "statusName": "即将会免",
+      "statusDisplay": "即将会免",
+      "statusDate": "2027年1月5日",
+      "versions": [
+        "PS5"
+      ],
+      "psstore": "https://store.playstation.com/zh-hans-hk/product/HP6415-PPSA20635_00-0291765651398973",
+      "color": 2
+    },
+    {
+      "recordId": "reczz28rx4IHe4oV",
+      "steamAppId": "2473480",
+      "tier": 1,
+      "month": "2027年1月",
+      "monthSort": "2027-01",
+      "statusName": "即将会免",
+      "statusDisplay": "即将会免",
+      "statusDate": "2027年1月5日",
+      "versions": [
+        "PS4",
+        "PS5"
+      ],
+      "psstore": "https://store.playstation.com/zh-hans-hk/product/JP6929-PPSA20371_00-0730922003068773",
+      "color": 2
+    },
     {
       "recordId": "reczz28jfifN6Grq",
       "steamAppId": null,
