@@ -1,6 +1,6 @@
 # Steam × PS Plus 会免游戏显示
 
-**psplus-steam-overlay** 是一款浏览器用户脚本（Userscript，支持 Tampermonkey、脚本猫、Violentmonkey 等），能帮助你在浏览 **Steam** 商店时，以贴合 Steam 原生视觉的方式发现游戏在 **PS Plus** 各档位的状态（1 档会免 / 2·3 档入库），并提供当期动态速览与临期倒计时提醒。
+**steam-psplus-overlay** 是一款浏览器用户脚本（Userscript，支持 Tampermonkey、脚本猫、Violentmonkey 等），能帮助你在浏览 **Steam** 商店时，以贴合 Steam 原生视觉的方式发现游戏在 **PS Plus** 各档位的状态（1 档会免 / 2·3 档入库），并提供当期动态速览与临期倒计时提醒。
 
 ![Steam × PS Plus 介绍图](./assets/intro.png)
 
@@ -18,7 +18,7 @@
   * **紧急倒计时（0 ~ 3 天）**：升级为红橙高亮 + 右上角入口倒计时标签与轻量脉冲提醒；点开面板查看后自动静默，进入最后 1 天或出现新一轮临期批次时自动复提醒。
 * **全页面无遮挡适配**：支持 Steam 商店首页、搜索结果、搜索下拉联想、捆绑包、集合包、愿望单、购物车与站外内嵌挂件。列表行改为平台图标旁的行内徽标，不遮挡缩略图与 Steam 原生旗标；纯图卡片、愿望单与购物车锚定封面左下角，多记录堆叠显示且支持悬停查看全部明细。
 * **缓存秒开与后台同步**：首次访问自动拉取数据到本地，后续访问优先使用本地缓存即时渲染，后台静默检查仓库更新（带超时回退）；顶部动态面板底部显示数据更新时间并提供「刷新数据」一键原地强制刷新入口。
-* **数据来源**：由 GitHub Actions 定时检查飞书多维表格更新。Steam AppID 匹配优先级为：人工校对表 `data/data.csv` > 缓存 > [ludoteca.dev](https://ludoteca.dev) 跨平台等价表（按 PS 产品码 / 名称精确匹配，并用 Steam 商店名交叉验证）> Steam 名称搜索（按名称相似度接受，DLC/资料片只要名字对得上也算匹配）。
+* **数据来源**：由 GitHub Actions 定时检查飞书多维表格更新，数据与同步脚本存放于 `sync` 分支，脚本从该分支读取 `data/psplus-games.json`。Steam AppID 匹配优先级为：人工校对表 `data/data.csv`（`sync` 分支）> 缓存 > [ludoteca.dev](https://ludoteca.dev) 跨平台等价表（按 PS 产品码 / 名称精确匹配，并用 Steam 商店名交叉验证）> Steam 名称搜索（按名称相似度接受，DLC/资料片只要名字对得上也算匹配）。
 
 ### 状态色阶说明
 
@@ -38,9 +38,8 @@
     * **Tampermonkey**：[Chrome](https://chrome.google.com/webstore/detail/dhdgffkkebhmkfjojejmpbldmpobfkfo) / [Edge](https://microsoftedge.microsoft.com/addons/detail/iikmkjmpaadaobahmlepeloendndfphd) / [Firefox](https://addons.mozilla.org/zh-CN/firefox/addon/tampermonkey/)
     * **脚本猫 (ScriptCat)**：[官网安装](https://docs.scriptcat.org/)
 2. 安装脚本
-    * [Github Raw](https://raw.githubusercontent.com/oXnMe/psplus-steam-overlay/main/userscript/steam-psplus.user.js)（数据更新走 GitHub Raw）
-    * [Greasy Fork](https://greasyfork.org/zh-CN/scripts/588437)（数据更新走 jsDelivr CDN）
-    * [脚本猫 (ScriptCat)](https://scriptcat.org/zh-CN/script-show-page/9745)（数据更新走 jsDelivr CDN）
+    * [Github Raw](https://raw.githubusercontent.com/oXnMe/steam-psplus-overlay/main/steam-psplus.user.js)（数据更新走 GitHub Raw）
+    * [jsDelivr](https://fastly.jsdelivr.net/gh/oXnMe/steam-psplus-overlay@main/steam-psplus.jsdelivr.user.js)（数据更新走 jsDelivr CDN）
 
 ---
 
@@ -52,4 +51,4 @@
 
 跨平台 ID 匹配数据来自 [ludoteca.dev](https://ludoteca.dev)（Open Database License, ODbL 1.0）。
 
-如有显示问题、数据错误或其他 Bug，请提 [Issue](https://github.com/oXnMe/psplus-steam-overlay/issues)。
+如有显示问题、数据错误或其他 Bug，请提 [Issue](https://github.com/oXnMe/steam-psplus-overlay/issues)。

@@ -35,7 +35,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.ref_name }}
+          # The sync script and data live on the sync branch; this workflow
+          # stays on the default branch so the schedule keeps firing.
+          ref: sync
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -79,7 +81,7 @@ jobs:
             echo "No changes to commit"
           else
             git commit -m "chore: sync PS Plus data $(date -u +%Y-%m-%d)"
-            git push
+            git push origin HEAD:sync
           fi
 
       - name: Remove old workflow runs
