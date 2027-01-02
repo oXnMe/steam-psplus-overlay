@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T09:57:53Z",
+  "updatedAt": "2027-01-02T11:44:50Z",
   "count": 1629,
   "games": [
     {
@@ -16,7 +16,8 @@
       ],
       "psstore": "",
       "color": 2,
-      "name": "羊蹄山之魂 奇谭模式"
+      "name": "羊蹄山之魂 奇谭模式",
+      "image": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR51746_00/ac2a4c07-5c47-4e29-b4db-2d147cfde454.png"
     },
     {
       "recordId": "reczz28rx2nDuVpE",
