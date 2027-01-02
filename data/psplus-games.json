@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T03:46:59Z",
+  "updatedAt": "2027-01-02T09:57:53Z",
   "count": 1629,
   "games": [
     {
@@ -15,7 +15,8 @@
         "PS5"
       ],
       "psstore": "",
-      "color": 2
+      "color": 2,
+      "name": "羊蹄山之魂 奇谭模式"
     },
     {
       "recordId": "reczz28rx2nDuVpE",
@@ -31,7 +32,8 @@
         "PS5"
       ],
       "psstore": "https://store.playstation.com/zh-hans-hk/product/UP4364-PPSA01746_00-KENAAMST00000005",
-      "color": 2
+      "color": 2,
+      "name": "柯娜 精神之桥"
     },
     {
       "recordId": "reczz28rx2nDwgCi",
@@ -46,7 +48,8 @@
         "PS5"
       ],
       "psstore": "https://store.playstation.com/zh-hans-hk/product/HP6415-PPSA20635_00-0291765651398973",
-      "color": 2
+      "color": 2,
+      "name": "猛兽派对"
     },
     {
       "recordId": "reczz28rx4IHe4oV",
@@ -62,7 +65,8 @@
         "PS5"
       ],
       "psstore": "https://store.playstation.com/zh-hans-hk/product/JP6929-PPSA20371_00-0730922003068773",
-      "color": 2
+      "color": 2,
+      "name": "铁尾传奇2 冬之须"
     },
     {
       "recordId": "reczz28jfifN6Grq",
@@ -262,7 +266,8 @@
         "PS5"
       ],
       "psstore": "https://store.playstation.com/zh-hans-hk/product/UP0002-PPSA18010_00-TH34RSTNDBUNDL01",
-      "color": 7
+      "color": 7,
+      "name": "托尼·霍克职业滑板手3+4"
     },
     {
       "recordId": "reczz28dyrdjfjiG",
@@ -278,7 +283,8 @@
         "PS5"
       ],
       "psstore": "https://store.playstation.com/zh-hans-hk/product/HP0700-PPSA08585_00-DRAGONBALLXV2002",
-      "color": 7
+      "color": 7,
+      "name": "龙珠 超宇宙2"
     },
     {
       "recordId": "reczz28eEq49ccCA",
@@ -294,7 +300,8 @@
         "PS5"
       ],
       "psstore": "https://store.playstation.com/zh-hans-hk/product/EP0096-PPSA35154_00-HNREMASTERED0000",
-      "color": 7
+      "color": 7,
+      "name": "你好邻居"
     },
     {
       "recordId": "reczz28dyrdjgxuk",
@@ -309,7 +316,8 @@
         "PS4"
       ],
       "psstore": "https://store.playstation.com/en-us/product/UP1192-CUSA40994_00-AMNESIATHEBUNKER",
-      "color": 7
+      "color": 7,
+      "name": "失忆症 地堡"
     },
     {
       "recordId": "reczz28YCDVtjsup",
@@ -2304,7 +2312,8 @@
         "PS5"
       ],
       "psstore": "https://store.playstation.com/zh-hans-hk/product/HP0102-PPSA01559_00-VILLAGEFULLGAMEX",
-      "color": 3
+      "color": 3,
+      "name": "生化危机8 村庄"
     },
     {
       "recordId": "recv8ePaKC9xjT",
@@ -2320,7 +2329,8 @@
         "PS5"
       ],
       "psstore": "https://store.playstation.com/zh-hans-hk/product/JP0177-PPSA06433_00-LIKEADRAGON8000A",
-      "color": 3
+      "color": 3,
+      "name": "如龙8 无尽财富"
     },
     {
       "recordId": "recv8ePaKCY6z1",
@@ -5032,7 +5042,8 @@
         "PS5"
       ],
       "psstore": "https://store.playstation.com/zh-hans-hk/product/HP5249-PPSA15719_00-0942113618876530",
-      "color": 3
+      "color": 3,
+      "name": "锡之心"
     },
     {
       "recordId": "recv83nQgyzJyW",
@@ -6772,7 +6783,8 @@
         "PS5"
       ],
       "psstore": "https://store.playstation.com/zh-hans-hk/product/JP0507-PPSA07578_00-NOMOREHEROES3002",
-      "color": 3
+      "color": 3,
+      "name": "英雄不再3"
     },
     {
       "recordId": "recv83nQgyycF0",
@@ -9723,7 +9735,8 @@
         "PS5"
       ],
       "psstore": "https://store.playstation.com/zh-hans-hk/product/UP2320-PPSA03217_00-BACKBONEOPS5SIEA",
-      "color": 3
+      "color": 3,
+      "name": "浣熊硬探"
     },
     {
       "recordId": "recv83nQgyCsSN",
