@@ -51,6 +51,56 @@ STATUS_FIELD_NAME = "状态"
 # rows publish a display name so non-Steam titles can still be shown cleanly.
 SPOTLIGHT_STATUSES = ("领取中", "即将会免", "即将入库", "即将出库")
 
+_PSNINE_URL_RE = re.compile(r"https?://(?:www\.)?psnine\.com/psngame/\d+", re.I)
+_PS_CDN_IMG_RE = re.compile(
+    r'<img\b[^>]*\bsrc=["\'](https?://(?:psnobj\.prod\.dl\.playstation\.net'
+    r'|image\.api\.playstation\.com'
+    r'|trophy\.ww\.np\.community\.playstation\.net'
+    r'|psn-rsc\.prod\.dl\.playstation\.net)/[^"\']+)["\'][^>]*>',
+    re.I,
+)
+
+
+def parse_psnine_trophy_image(html_text):
+    """Extract the official PlayStation CDN cover icon from a PSNine game page."""
+    first_any = ""
+    for m in _PS_CDN_IMG_RE.finditer(html_text or ""):
+        url = html.unescape(m.group(1)).strip()
+        if not first_any:
+            first_any = url
+        if "imgbgnb" in m.group(0):
+            return url
+    return first_any
+
+
+def fetch_psnine_image(p9_text, cache):
+    m = _PSNINE_URL_RE.search(p9_text or "")
+    if not m:
+        return ""
+    url = m.group(0)
+    if url in cache:
+        return cache[url]
+    req = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": (
+                "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+                "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+            ),
+            "Accept-Language": "zh-CN,zh;q=0.9,en;q=0.8",
+        },
+    )
+    img_url = ""
+    try:
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            if resp.status == 200:
+                body = resp.read().decode("utf-8", "replace")
+                img_url = parse_psnine_trophy_image(body)
+    except Exception as e:
+        sys.stderr.write("WARN: psnine image lookup failed for %s: %s\n" % (url, e))
+    cache[url] = img_url
+    return img_url
+
 # Display text per tier/status option.
 STATUS_DISPLAY = {
     "1": {
@@ -1031,6 +1081,7 @@ def main():
     new_unmatched = []
 
     games = []
+    psnine_image_cache = {}
     for tid in table_ids:
         records = list_records(app_token, tid, token)
         for rec in records:
@@ -1152,13 +1203,21 @@ def main():
                 display_name = name_cn or name_en
                 if display_name:
                     entry["name"] = display_name
+                if not steam_app_id:
+                    img_url = prev.get("image") or ""
+                    if not img_url:
+                        p9_url = first_text(f.get("p9"))
+                        if p9_url:
+                            img_url = fetch_psnine_image(p9_url, psnine_image_cache)
+                    if img_url:
+                        entry["image"] = img_url
             games.append(entry)
 
     games.sort(key=lambda g: (g["monthSort"], g["tier"]), reverse=True)
 
     published_fields = ("recordId", "steamAppId", "tier", "month",
                         "monthSort", "statusName", "statusDisplay", "statusDate",
-                        "versions", "psstore", "color", "name")
+                        "versions", "psstore", "color", "name", "image")
     json_games = [{k: g[k] for k in published_fields if k in g} for g in games]
 
     written = write_output(json_games)
