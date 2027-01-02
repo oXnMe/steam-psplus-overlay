@@ -47,6 +47,10 @@ OUTPUT_PATH = os.path.join(ROOT, "data", "psplus-games.json")
 # Hardcoded: the "状态" field name is fixed in the Feishu bitable.
 STATUS_FIELD_NAME = "状态"
 
+# Active/upcoming/leaving statuses displayed in the spotlight panel; only these
+# rows publish a display name so non-Steam titles can still be shown cleanly.
+SPOTLIGHT_STATUSES = ("领取中", "即将会免", "即将入库", "即将出库")
+
 # Display text per tier/status option.
 STATUS_DISPLAY = {
     "1": {
@@ -1131,7 +1135,7 @@ def main():
                     elif not prev:
                         new_unmatched.append((record_id, name_en, name_cn))
 
-            games.append({
+            entry = {
                 "recordId": record_id,
                 "steamAppId": steam_app_id,
                 "tier": int(tier),
@@ -1143,13 +1147,18 @@ def main():
                 "versions": versions,
                 "psstore": psstore,
                 "color": color,
-            })
+            }
+            if status_name in SPOTLIGHT_STATUSES:
+                display_name = name_cn or name_en
+                if display_name:
+                    entry["name"] = display_name
+            games.append(entry)
 
     games.sort(key=lambda g: (g["monthSort"], g["tier"]), reverse=True)
 
     published_fields = ("recordId", "steamAppId", "tier", "month",
                         "monthSort", "statusName", "statusDisplay", "statusDate",
-                        "versions", "psstore", "color")
+                        "versions", "psstore", "color", "name")
     json_games = [{k: g[k] for k in published_fields if k in g} for g in games]
 
     written = write_output(json_games)
