@@ -39,7 +39,7 @@
     * **脚本猫 (ScriptCat)**：[官网安装](https://docs.scriptcat.org/)
 2. 安装脚本
     * [Github Raw](https://raw.githubusercontent.com/oXnMe/steam-psplus-overlay/main/steam-psplus.user.js)（数据更新走 GitHub Raw）
-    * [jsDelivr](https://fastly.jsdelivr.net/gh/oXnMe/steam-psplus-overlay@main/steam-psplus.jsdelivr.user.js)（数据更新走 jsDelivr CDN）
+    * [jsDelivr](https://raw.githubusercontent.com/oXnMe/steam-psplus-overlay/main/steam-psplus.jsdelivr.user.js)（数据更新走 jsDelivr CDN）
     * [Greasy Fork](https://greasyfork.org/zh-CN/scripts/613958)
     * [脚本猫 (ScriptCat)](https://scriptcat.org/zh-CN/script-show-page/9745)
 
