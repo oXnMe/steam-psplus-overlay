@@ -71,6 +71,7 @@ jobs:
             --retries "${{ github.event.inputs.retries || '4' }}"
 
       - name: Commit refreshed data
+        id: commit
         # The sync script leaves the JSON untouched when only "updatedAt" would
         # change, so a quiet day stages nothing and this step exits early.
         run: |
@@ -79,10 +80,19 @@ jobs:
           git add data/psplus-games.json
           if git diff --cached --quiet; then
             echo "No changes to commit"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             git commit -m "chore: sync PS Plus data $(date -u +%Y-%m-%d)"
             git push origin HEAD:sync
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Purge jsDelivr cache
+        if: steps.commit.outputs.changed == 'true'
+        continue-on-error: true
+        run: |
+          sleep 3
+          curl -fsSL "https://purge.jsdelivr.net/gh/${{ github.repository }}@sync/data/psplus-games.json"
 
       - name: Remove old workflow runs
         uses: ophub/delete-releases-workflows@main
